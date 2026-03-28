@@ -101,9 +101,9 @@ if(!localStorage.getItem("updated")){
 
 // Products with working images
 let products = JSON.parse(localStorage.getItem("products")) || [
-    {name:"Maggi", price:20, img:"https://i.imgur.com/1bX5QH6.png"},
-    {name:"Milk", price:60, img:"https://i.imgur.com/OdL0XPt.png"},
-    {name:"Soap", price:30, img:"https://i.imgur.com/7yUvePI.png"}
+    {name:"Maggi", price:20},
+    {name:"Milk", price:60},
+    {name:"Soap", price:30}
 ];
 
 let cart = {};
@@ -120,9 +120,9 @@ function displayItems() {
     products.forEach((p, i) => {
         itemsDiv.innerHTML += `
         <div class="item">
-            <div style="display:flex; align-items:center;">
-                <img src="${p.img}" style="width:50px;height:50px;border-radius:10px;margin-right:10px;">
-                <div>${p.name}<br>₹${p.price}</div>
+            <div>
+                <strong>${p.name}</strong><br>
+                ₹${p.price}
             </div>
             <div>
                 <button onclick="changeQty(${i},1)">+</button>
@@ -183,12 +183,9 @@ function addProduct() {
         return;
     }
 
-    let img = prompt("Enter Image URL");
-
     products.push({
         name,
         price: Number(price),
-        img: img || "https://via.placeholder.com/50"
     });
 
     saveProducts();
